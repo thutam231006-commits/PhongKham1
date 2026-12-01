@@ -63,7 +63,7 @@ class AppointmentInformationMail extends Mailable
                     : ($appointment->consultationRoom?->name ?: 'Phòng khám sẽ thông báo số phòng khi bạn check-in.'),
                 'extraNote' => $this->extraNote,
                 'detailUrl' => route('customer.appointments.detail', $appointment),
-                'hotline' => '1900 1567',
+                'hotline' => '0399620738',
             ],
         );
     }

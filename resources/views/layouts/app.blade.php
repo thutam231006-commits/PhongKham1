@@ -64,15 +64,15 @@
                         </div>
                     </form>
 
-                    <div class="hidden items-center gap-3 lg:flex">
+                    <a href="tel:0399620738" class="hidden items-center gap-3 rounded-lg lg:flex focus:outline-none focus:ring-2 focus:ring-[#6FA6CF]">
                         <svg class="h-7 w-7 text-[#6FA6CF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5.5A2.5 2.5 0 0 1 5.5 3H7l2 5-2 1.5A13 13 0 0 0 14.5 17L16 15l5 2v1.5a2.5 2.5 0 0 1-2.5 2.5C10.492 21 3 13.508 3 5.5Z"/>
                         </svg>
                         <div class="leading-tight">
                             <span class="block text-xs text-[#4A5568]">Tư vấn và hỗ trợ</span>
-                            <strong class="text-lg text-[#2D82C4]">1900 1567</strong>
+                            <strong class="text-lg text-[#2D82C4]">0399620738</strong>
                         </div>
-                    </div>
+                    </a>
 
                     <a href="{{ route('appointments.book') }}"
                        class="inline-flex shrink-0 rounded-full border-2 border-[#2D82C4] px-3 py-2 text-xs font-extrabold text-[#2D82C4] transition hover:bg-[#2D82C4] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#6FA6CF] sm:px-4 sm:py-2 sm:text-sm">
@@ -612,9 +612,9 @@
                                 </span>
                                 <div class="min-w-0">
                                     <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#8FA9BE]">Hotline liên hệ</span>
-                                    <a href="tel:0967283126"
+                                    <a href="tel:0399620738"
                                        class="mt-1 inline-flex items-center gap-2 rounded text-sm font-bold text-white transition hover:text-[#8FC7F0] focus:outline-none focus:ring-2 focus:ring-[#6FA6CF]">
-                                        0967283126
+                                        0399620738
                                         <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#2D82C4]" aria-hidden="true">
                                             <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
@@ -673,8 +673,8 @@
                     Nếu bạn hoặc người thân đang trong tình trạng nguy hiểm, hãy gọi ngay
                     <a href="tel:115" class="font-extrabold text-white underline decoration-2 underline-offset-2 hover:text-[#F5B978]">115</a>
                     (cấp cứu) hoặc
-                    <a href="tel:19001567" class="font-extrabold text-white underline decoration-2 underline-offset-2 hover:text-[#F5B978]">1900&nbsp;1567</a>
-                    (hỗ trợ sức khỏe tâm thần, miễn phí, 24/7).
+                    <a href="tel:19001567" class="font-extrabold text-white underline decoration-2 underline-offset-2 hover:text-[#F5B978]">1900 1567</a>
+                    (đường dây hỗ trợ sức khỏe tâm thần miễn phí, 24/7).
                 </p>
             </div>
 

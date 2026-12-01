@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ContactRequestService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -60,7 +62,7 @@ class PageController extends Controller
     /**
      * POST /lien-he (gửi form liên hệ)
      */
-    public function sendContact(Request $request)
+    public function sendContact(Request $request, ContactRequestService $contactRequestService): RedirectResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|min:2|max:100',
@@ -73,6 +75,13 @@ class PageController extends Controller
             'email.email' => 'Địa chỉ email không đúng định dạng.',
             'message.required' => 'Vui lòng nhập nội dung câu hỏi hoặc yêu cầu tư vấn.',
             'message.min' => 'Nội dung tin nhắn tối thiểu 10 ký tự.',
+        ]);
+
+        $contactRequestService->send([
+            'name' => $validated['name'],
+            'phone' => $validated['phone'] ?? null,
+            'email' => $validated['email'],
+            'message' => $validated['message'],
         ]);
 
         return back()->with('success', 'Cảm ơn bạn đã gửi tin nhắn. Đội ngũ điều phối viên Mind Guide sẽ phản hồi trong vòng 24 giờ làm việc.');

@@ -59,10 +59,10 @@
                         </div>
                         <div>
                             <span class="text-xs text-[#4A5568] block">Đường dây nóng hỗ trợ:</span>
-                            <a href="tel:19001567" class="text-base font-bold text-[#2D82C4] hover:underline">
-                                1900 1567
+                            <a href="tel:0399620738" class="text-base font-bold text-[#2D82C4] hover:underline">
+                                0399620738
                             </a>
-                            <span class="text-xs text-[#6FA6CF] block font-medium">(Hỗ trợ 24/7, cước gọi miễn phí)</span>
+                            <span class="text-xs text-[#6FA6CF] block font-medium">(Tư vấn và hỗ trợ trong giờ làm việc)</span>
                         </div>
                     </div>
 
@@ -75,8 +75,8 @@
                         </div>
                         <div>
                             <span class="text-xs text-[#4A5568] block">Thư điện tử (Email):</span>
-                            <a href="mailto:hotro@mindguide.vn" class="font-bold text-[#0F172A] hover:underline">
-                                hotro@mindguide.vn
+                            <a href="mailto:thutam23102006@gmail.com" class="font-bold text-[#0F172A] hover:underline">
+                                thutam23102006@gmail.com
                             </a>
                             <span class="text-xs text-[#4A5568] block">Phản hồi trong vòng 24 giờ làm việc</span>
                         </div>
@@ -92,7 +92,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-[#4A5568] block">Địa chỉ cơ sở tham vấn:</span>
-                            <strong class="font-bold text-[#0F172A]">Số 123 Đường Hòa Bình, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</strong>
+                            <strong class="font-bold text-[#0F172A]">Nguyễn Chí Thanh, Hà Nội</strong>
                         </div>
                     </div>
 
@@ -105,7 +105,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-[#4A5568] block">Giờ tiếp nhận tham vấn:</span>
-                            <strong class="font-bold text-[#0F172A]">08:00 – 20:30</strong> (Thứ Hai – Chủ Nhật, kể cả ngày lễ)
+                            <strong class="font-bold text-[#0F172A]">08:00 – 21:00</strong> (Mỗi ngày)
                         </div>
                     </div>
                 </div>

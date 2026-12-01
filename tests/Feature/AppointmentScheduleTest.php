@@ -376,7 +376,7 @@ class AppointmentScheduleTest extends TestCase
             ->assertSee('Liên hệ')
             ->assertSee('Về Mind Guide')
             ->assertSee('thutam23102006@gmail.com')
-            ->assertSee('0967283126')
+            ->assertSee('0399620738')
             ->assertSee('Nguyễn Chí Thanh, Hà Nội')
             ->assertSee('Đặt lịch tư vấn');
     }
