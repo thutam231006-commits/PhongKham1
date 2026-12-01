@@ -109,7 +109,13 @@
                             try {
                                 $serviceMenuItems = \App\Models\Service::query()->where('status', 'ACTIVE')->orderBy('display_order')->limit(5)->get(['id', 'name']);
                             } catch (\Throwable) {
-                                $serviceMenuItems = collect();
+                                $serviceMenuItems = collect([
+                                    (object) ['id' => 1, 'name' => 'Tư vấn Định hướng & Khủng hoảng Giới trẻ'],
+                                    (object) ['id' => 2, 'name' => 'Tham vấn Tiền hôn nhân & Gia đình'],
+                                    (object) ['id' => 3, 'name' => 'Đồng hành Tâm lý Phụ nữ Sau sinh'],
+                                    (object) ['id' => 4, 'name' => 'Tư vấn Ẩn danh'],
+                                    (object) ['id' => 5, 'name' => 'Chăm sóc Tinh thần Doanh nghiệp / Trường học'],
+                                ]);
                             }
                         @endphp
                         <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @focusin="open = true" @focusout="open = false">
