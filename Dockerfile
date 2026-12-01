@@ -39,4 +39,4 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 EXPOSE 80
 
 # 8. Lệnh khởi chạy server chuẩn (xóa cache và bật PHP-FPM + Nginx)
-CMD ["sh", "-c", "if [ -n \"${DATABASE_URL}\" ]; then export DB_CONNECTION=pgsql; fi; export SESSION_DRIVER=file; export CACHE_STORE=file; export QUEUE_CONNECTION=sync; APP_PORT=${PORT:-10000}; sed -i \"s/listen 80;/listen ${APP_PORT};/\" /etc/nginx/sites-available/default; php artisan config:clear; php-fpm -D; (php artisan migrate --force && php artisan optimize:clear && php artisan optimize) > /tmp/laravel-startup.log 2>&1 & exec nginx -g 'daemon off;'"]
+CMD ["sh", "-c", "if [ -n \"${DATABASE_URL}\" ]; then export DB_CONNECTION=pgsql; fi; export SESSION_DRIVER=file; export CACHE_STORE=file; export QUEUE_CONNECTION=sync; APP_PORT=${PORT:-10000}; sed -i \"s/listen 80;/listen ${APP_PORT};/\" /etc/nginx/sites-available/default; php artisan config:clear; php-fpm -D; (php artisan migrate --force && php artisan optimize:clear && php artisan optimize || echo 'Laravel startup maintenance failed; inspect database environment variables') & exec nginx -g 'daemon off;'"]
