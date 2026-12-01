@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
@@ -15,24 +16,45 @@ class ServiceController extends Controller
         $search = trim((string) $request->input('q', ''));
         $category = trim((string) $request->input('category', ''));
         $sort = trim((string) $request->input('sort', 'default'));
-        $query = Service::query()->where('status', 'ACTIVE')->whereHas('category', fn ($categoryQuery) => $categoryQuery->where('is_active', true))->with('category');
+        try {
+            $query = Service::query()->where('status', 'ACTIVE')->whereHas('category', fn ($categoryQuery) => $categoryQuery->where('is_active', true))->with('category');
 
-        if ($search !== '') {
-            $query->where(fn ($builder) => $builder->where('name', 'like', "%{$search}%")->orWhere('description', 'like', "%{$search}%"));
-        }
-        if ($category !== '') {
-            $query->whereHas('category', fn ($categoryQuery) => $categoryQuery->whereKey($category)->orWhere('name', $category));
-        }
-        match ($sort) {
-            'price_asc' => $query->orderBy('price'),
-            'price_desc' => $query->orderByDesc('price'),
-            'duration_desc' => $query->orderByDesc('duration_minutes'),
-            'name_asc' => $query->orderBy('name'),
-            default => $query->orderBy('display_order'),
-        };
+            if ($search !== '') {
+                $query->where(fn ($builder) => $builder->where('name', 'like', "%{$search}%")->orWhere('description', 'like', "%{$search}%"));
+            }
+            if ($category !== '') {
+                $query->whereHas('category', fn ($categoryQuery) => $categoryQuery->whereKey($category)->orWhere('name', $category));
+            }
+            match ($sort) {
+                'price_asc' => $query->orderBy('price'),
+                'price_desc' => $query->orderByDesc('price'),
+                'duration_desc' => $query->orderByDesc('duration_minutes'),
+                'name_asc' => $query->orderBy('name'),
+                default => $query->orderBy('display_order'),
+            };
 
-        $services = $query->paginate(20)->withQueryString();
-        $categories = ServiceCategory::query()->where('is_active', true)->orderBy('display_order')->get();
+            $services = $query->paginate(20)->withQueryString();
+            $categories = ServiceCategory::query()->where('is_active', true)->orderBy('display_order')->get();
+        } catch (\Throwable) {
+            $fallback = $this->fallbackServices();
+
+            if ($search !== '') {
+                $fallback = $fallback->filter(fn (Service $service): bool => str_contains(mb_strtolower($service->name.' '.$service->description), mb_strtolower($search)))->values();
+            }
+
+            if ($category !== '') {
+                $fallback = $fallback->filter(fn (Service $service): bool => (string) $service->category->name === $category || (string) $service->category->id === $category)->values();
+            }
+
+            if ($sort === 'name_asc') {
+                $fallback = $fallback->sortBy('name')->values();
+            } elseif ($sort === 'duration_desc') {
+                $fallback = $fallback->sortByDesc('duration_minutes')->values();
+            }
+
+            $services = new LengthAwarePaginator($fallback, $fallback->count(), 20, 1, ['path' => $request->url(), 'query' => $request->query()]);
+            $categories = $fallback->map(fn (Service $service): object => (object) ['id' => $service->display_order, 'name' => $service->category->name])->unique('name')->values();
+        }
 
         return view('public.services', compact('services', 'categories', 'search', 'category', 'sort'));
     }
@@ -76,7 +98,7 @@ class ServiceController extends Controller
             $model->id = $index + 1;
             $model->display_order = $index + 1;
             $model->status = 'ACTIVE';
-            $model->setRelation('category', (object) ['name' => $package['category'], 'is_active' => true]);
+            $model->setRelation('category', (object) ['id' => $index + 1, 'name' => $package['category'], 'is_active' => true]);
             $model->setRelation('specialists', collect());
 
             return $model;
