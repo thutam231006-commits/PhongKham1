@@ -45,16 +45,7 @@
 ])
 
 @php
-    $serviceImages = [
-        1 => 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1200&q=85',
-        2 => 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1200&q=85',
-        3 => 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85',
-        4 => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85',
-        5 => 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=85',
-        6 => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85',
-    ];
-    // Ảnh trong DB được ưu tiên; chỉ fallback sang ảnh mặc định khi thiếu
-    $serviceImage = $image ?: ($serviceImages[(int) $id] ?? $serviceImages[1]);
+    $serviceImage = $image ?: asset('images/services/service-'.((int) $id >= 1 && (int) $id <= 5 ? (int) $id : 1).'.png');
 
     // Cắt mô tả ≤120 ký tự theo spec SCR-PUB-02
     $shortDesc = $description
@@ -96,7 +87,7 @@
              width="1200"
              height="720"
              loading="lazy"
-             onerror="this.onerror=null;this.src='{{ asset('images/default-avatar.svg') }}'"
+             onerror="this.onerror=null;this.src='{{ asset('images/services/service-1.png') }}'"
              class="h-40 w-full object-cover transition duration-700 group-hover:scale-105">
     </a>
 

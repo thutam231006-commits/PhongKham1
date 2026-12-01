@@ -55,7 +55,7 @@
                         :alt="slide.alt"
                         width="1800"
                         height="1200"
-                        class="mg-hero-image absolute inset-0 h-full w-full object-cover"
+                        class="mg-hero-image absolute inset-0 h-full w-full bg-[#EAF4FB] object-contain"
                         :fetchpriority="index === 0 ? 'high' : 'auto'">
                 </template>
 
@@ -83,7 +83,7 @@
             @foreach($featuredServices as $service)
                 <article style="--mg-index: {{ $loop->index }}" class="group overflow-hidden rounded-2xl border border-[#D7E8F3] bg-white transition hover:-translate-y-1 hover:border-[#6FA6CF] hover:shadow-xl hover:shadow-[#2D82C4]/10">
                     <a href="{{ route('services.show', ['service' => $service->id]) }}" class="block h-48 overflow-hidden bg-[#EAF4FB]">
-                        <img src="{{ $service->image_url ?? 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=82' }}" alt="{{ $service->name }}" width="1000" height="667" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                        <img src="{{ $service->image_url ?: asset('images/services/service-' . $service->id . '.png') }}" alt="{{ $service->name }}" width="1000" height="667" loading="lazy" class="h-full w-full bg-[#EAF4FB] object-contain" onerror="this.onerror=null;this.src='{{ asset('images/services/service-1.png') }}'">
                     </a>
                     <div class="p-6">
                         <p class="text-xs font-extrabold uppercase tracking-[0.06em] text-[#2D82C4]">{{ $service->category?->name ?? 'Tư vấn tâm lý' }}</p>
@@ -110,7 +110,7 @@
             <div class="mg-stagger grid gap-4 sm:grid-cols-3">
                 @foreach($featuredSpecialists as $specialist)
                     <a href="{{ route('specialists.show', $specialist->id) }}" style="--mg-index: {{ $loop->index }}" class="group bg-white p-5 shadow-sm ring-1 ring-[#C9DFEE] transition hover:-translate-y-1 hover:shadow-lg">
-                        <img src="{{ $specialist->avatar_url ?? 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=82' }}" alt="{{ $specialist->name }}" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover">
+                        <img src="{{ $specialist->avatar_url ?: asset('images/default-avatar.svg') }}" alt="{{ $specialist->name }}" width="500" height="500" loading="lazy" class="aspect-square w-full object-cover" onerror="this.onerror=null;this.src='{{ asset('images/default-avatar.svg') }}'">
                         <h3 class="mt-4 font-extrabold leading-snug text-[#102A43] group-hover:text-[#2D82C4]">{{ $specialist->name }}</h3>
                         <p class="mt-1 text-xs leading-5 text-[#52637A]">{{ $specialist->title }}</p>
                         <p class="mt-4 border-t border-[#D7E8F3] pt-3 text-xs font-semibold text-[#52637A]">{{ $specialist->experience_years ?? 0 }} năm kinh nghiệm</p>

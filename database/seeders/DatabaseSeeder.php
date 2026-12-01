@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
         $users = $this->seedUsers();
         $services = $this->seedServices();
         $specialists = $this->seedSpecialists($users, $services);
+        $this->seedFiveServiceCatalog($specialists);
 
         $this->seedOperationalData($users);
     }
@@ -309,6 +310,7 @@ class DatabaseSeeder extends Seeder
         $models = [];
         foreach ($services as $index => $serviceData) {
             $serviceData['name'] = $renamedNames[$serviceData['name']] ?? $serviceData['name'];
+            $serviceData['image'] = '/images/services/service-'.($index < 6 ? $index + 1 : 'default').'.svg';
             $models[$serviceData['key']] = Service::updateOrCreate(
                 ['category_id' => $categoryModels[$serviceData['category']]->id, 'name' => $serviceData['name']],
                 [
@@ -517,6 +519,117 @@ class DatabaseSeeder extends Seeder
             'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=640&q=85',
             'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=640&q=85',
         ][$index];
+    }
+
+    /**
+     * Publishes the five service packages from the current Mind Guide catalog.
+     * Existing services are retained as inactive records so historical appointments remain valid.
+     *
+     * @param  array<int, SpecialistProfile>  $specialists
+     */
+    private function seedFiveServiceCatalog(array $specialists): void
+    {
+        $categories = [
+            'young' => ['name' => 'Định hướng & Khủng hoảng giới trẻ', 'description' => 'Tham vấn 1-1 cho người trẻ trong học tập, nghề nghiệp và các mối quan hệ.'],
+            'family' => ['name' => 'Tiền hôn nhân & Gia đình', 'description' => 'Không gian đối thoại trung lập cho cặp đôi, vợ chồng trẻ và gia đình.'],
+            'postpartum' => ['name' => 'Sức khỏe tinh thần phụ nữ', 'description' => 'Đồng hành tâm lý cho phụ nữ mang thai và sau sinh.'],
+            'anonymous' => ['name' => 'Tư vấn ẩn danh', 'description' => 'Phiên tham vấn ngắn, riêng tư bằng biệt danh.'],
+            'organization' => ['name' => 'Chăm sóc tinh thần tổ chức', 'description' => 'Giải pháp chăm sóc sức khỏe tinh thần cho trường học và doanh nghiệp.'],
+        ];
+
+        $categoryModels = [];
+        ServiceCategory::query()->update(['is_active' => false]);
+        foreach ($categories as $key => $category) {
+            $categoryModels[$key] = ServiceCategory::query()->updateOrCreate(
+                ['name' => $category['name']],
+                ['description' => $category['description'], 'display_order' => count($categoryModels) + 1, 'is_active' => true]
+            );
+        }
+
+        Service::query()->update(['status' => 'INACTIVE']);
+
+        $services = [
+            [
+                'category' => 'young',
+                'name' => 'Tư vấn Định hướng & Khủng hoảng Giới trẻ',
+                'description' => 'Không gian tham vấn 1-1 an toàn cho người trẻ đang hoang mang về học tập, nghề nghiệp, các mối quan hệ hoặc khủng hoảng tuổi 20.',
+                'introduction' => 'Tuổi 18 đến 25 là giai đoạn chuyển giao nhiều biến động: chọn ngành học, thi cử, thực tập, tốt nghiệp và bước vào thị trường lao động. Gói dịch vụ giúp sinh viên và người trẻ tháo gỡ rối ren tâm lý, nhận diện điểm mạnh và tìm lại sự vững vàng nội tại trong một không gian tôn trọng, không phán xét.',
+                'target_audience' => "Học sinh lớn, sinh viên đang hoang mang về ngành học, kỹ năng hoặc định hướng nghề nghiệp.\n\nNgười trẻ mới đi làm gặp cú sốc môi trường công sở, kiệt sức hoặc mất động lực.\n\nNgười đang trải qua khủng hoảng tuổi 20 và thường xuyên so sánh mình với bạn bè đồng trang lứa.",
+                'symptoms' => ['Áp lực học tập, thi cử và kỳ vọng gia đình', 'Mất phương hướng nghề nghiệp, sợ thất bại', 'Áp lực đồng lứa và tự so sánh trên mạng xã hội', 'Khó mở lòng hoặc giao tiếp trong tình yêu, tình bạn'],
+                'session_process' => "Bước 1 — Sàng lọc nhu cầu và ghép nối chuyên gia phù hợp.\n\nBước 2 — Tham vấn 1-1 qua Video, Voice hoặc Chat theo khung giờ linh hoạt.\n\nBước 3 — Bóc tách nguyên nhân, nhận diện điểm mạnh và xây dựng hành động nhỏ cho tuần tiếp theo.\n\nBước 4 — Nhận Nhật ký đồng hành gồm tóm tắt và bài tập thực hành.",
+                'benefits' => ['Hiểu rõ điều đang khiến bạn lo âu và mất phương hướng.', 'Có kế hoạch hành động nhỏ, thực tế và phù hợp với hoàn cảnh.', 'Được lựa chọn hình thức trao đổi thoải mái, kể cả Voice hoặc Chat.', 'Theo dõi tiến trình qua Nhật ký đồng hành sau mỗi phiên.'],
+                'duration' => 60,
+                'price' => null,
+                'image' => '/images/services/service-1.png',
+            ],
+            [
+                'category' => 'family',
+                'name' => 'Tham vấn Tiền hôn nhân & Gia đình',
+                'description' => 'Không gian đối thoại trung lập giúp cặp đôi chuẩn bị kết hôn hoặc vợ chồng trẻ thấu hiểu kỳ vọng và xây dựng nền tảng gia đình vững chắc.',
+                'introduction' => 'Hôn nhân bền vững không đến từ việc hai người không bao giờ bất đồng, mà từ cách cả hai lắng nghe và giải quyết khác biệt. Gói dịch vụ tạo không gian đối thoại văn minh, bảo mật để hai người cùng nhìn lại hệ giá trị, trách nhiệm, tài chính, gia đình hai bên và kế hoạch làm cha mẹ.',
+                'target_audience' => "Các cặp đôi chuẩn bị kết hôn muốn chủ động trang bị kỹ năng chung sống.\n\nCác cặp vợ chồng trẻ gặp khó khăn trong hòa hợp thói quen, lối sống và trách nhiệm.\n\nNhững cặp đôi thường xuyên tranh cãi lặp lại hoặc im lặng né tránh chủ đề nhạy cảm.",
+                'symptoms' => ['Khác biệt về hệ giá trị và kỳ vọng trước hôn nhân', 'Bất đồng trong tài chính và phân chia trách nhiệm', 'Khó giao tiếp với gia đình hai bên', 'Chưa sẵn sàng về tâm lý trước khi làm cha mẹ'],
+                'session_process' => "Bước 1 — Định vị chủ đề và mong muốn của từng người trước phiên.\n\nBước 2 — Thiết lập nguyên tắc đối thoại công bằng, không công kích hoặc ngắt lời.\n\nBước 3 — Chuyển hóa lời trách móc thành nhu cầu cụ thể.\n\nBước 4 — Chốt cam kết giao tiếp và bài tập gắn kết trong đời sống hàng ngày.",
+                'benefits' => ['Nhận diện mâu thuẫn ẩn trước khi chúng trở nên nghiêm trọng.', 'Có kỹ năng giao tiếp và giải quyết xung đột lành mạnh hơn.', 'Thống nhất rõ hơn về tài chính, trách nhiệm và ranh giới riêng tư.', 'Có thể bắt đầu bằng phiên lẻ hoặc tiếp tục theo lộ trình 3 phiên.'],
+                'duration' => 60,
+                'price' => null,
+                'image' => '/images/services/service-2.png',
+            ],
+            [
+                'category' => 'postpartum',
+                'name' => 'Đồng hành & Trị liệu Tâm lý Phụ nữ Sau sinh',
+                'description' => 'Đồng hành tại nhà cho phụ nữ mang thai và sau sinh đang lo âu, mất ngủ, kiệt sức hoặc có nguy cơ trầm cảm sau sinh.',
+                'introduction' => 'Mang thai và 12 tháng đầu sau sinh đem đến nhiều thay đổi về nội tiết tố, sức khỏe và nhịp sống gia đình. Gói dịch vụ giúp người mẹ kết nối với chuyên gia ngay tại nhà, được lắng nghe thấu cảm và từng bước phục hồi cân bằng cảm xúc mà không phải chịu thêm áp lực.',
+                'target_audience' => "Phụ nữ mang thai thường xuyên lo âu, nhạy cảm, mất ngủ hoặc căng thẳng.\n\nPhụ nữ sau sinh trong 12 tháng đầu cảm thấy kiệt sức, tủi thân, cáu gắt hoặc mất kết nối.\n\nNgười muốn tầm soát sớm nguy cơ trầm cảm sau sinh trong không gian riêng tư.",
+                'symptoms' => ['Stress, lo âu hoặc mất ngủ kéo dài', 'Áp lực chăm con và cảm giác quá tải', 'Cô đơn, tủi thân hoặc xung đột trong gia đình', 'Mất cân bằng cảm xúc và khó chăm sóc bản thân'],
+                'session_process' => "Bước 1 — Tầm soát nhẹ nhàng bằng các thang đo phù hợp và chọn giờ linh hoạt.\n\nBước 2 — Tham vấn tại nhà qua Video, Voice hoặc Chat.\n\nBước 3 — Kết nối kênh nhắn tin hỗ trợ khi cảm xúc dồn nén bất chợt.\n\nBước 4 — Nhận kế hoạch tự chăm sóc và Nhật ký đồng hành.",
+                'benefits' => ['Được hỗ trợ tại nhà, phù hợp với lịch chăm con.', 'Nhận diện sớm nguy cơ lo âu và trầm cảm sau sinh.', 'Có kỹ thuật thư giãn và tự chăm sóc ngắn gọn để áp dụng hàng ngày.', 'Được hướng dẫn chuyển tuyến an toàn khi cần hỗ trợ y khoa chuyên sâu.'],
+                'duration' => 60,
+                'price' => null,
+                'image' => '/images/services/service-3.png',
+            ],
+            [
+                'category' => 'anonymous',
+                'name' => 'Tư vấn Ẩn danh (Anonymous Care)',
+                'description' => 'Phiên micro-session 30 phút qua Voice hoặc Chat bảo mật, cho phép bạn bắt đầu bằng biệt danh và không cần bật camera.',
+                'introduction' => 'Dịch vụ dành cho những người ngại định kiến, chưa sẵn sàng chia sẻ danh tính hoặc cần được lắng nghe nhanh trong ngày. Bạn có thể bắt đầu bằng biệt danh, chọn Voice Call hoặc Chat và đi thẳng vào điều đang khiến mình căng thẳng nhất.',
+                'target_audience' => "Người muốn giữ kín việc tìm kiếm hỗ trợ tâm lý.\n\nNgười đang trải qua căng thẳng, bức bối, hoang mang đột xuất.\n\nNgười lần đầu tiếp cận tham vấn và muốn thử một phiên ngắn trước khi đồng hành lâu dài.",
+                'symptoms' => ['Căng thẳng, lo âu hoặc áp lực đột xuất', 'Sợ bị phán xét hoặc lộ danh tính', 'Cần sắp xếp lại suy nghĩ trong thời gian ngắn', 'Chưa sẵn sàng bật camera hoặc cung cấp họ tên thật'],
+                'session_process' => "Bước 1 — Kết nối bằng biệt danh qua Voice Call hoặc Chat.\n\nBước 2 — Xác định trọng tâm trong 3–5 phút đầu.\n\nBước 3 — Lắng nghe chủ động và gỡ rối cảm xúc trong 15–20 phút.\n\nBước 4 — Chốt điểm tựa ngắn hạn và gợi ý bước tiếp theo nếu bạn muốn đi sâu hơn.",
+                'benefits' => ['100% ẩn danh bằng biệt danh trong phạm vi dịch vụ.', 'Không cần bật camera hoặc chia sẻ họ tên thật.', 'Có lựa chọn Voice Call và Chat bảo mật.', 'Có thể chuyển sang phiên 45–60 phút nếu cần hỗ trợ chuyên sâu hơn.'],
+                'duration' => 30,
+                'price' => null,
+                'image' => '/images/services/service-4.png',
+            ],
+            [
+                'category' => 'organization',
+                'name' => 'Gói Chăm sóc Tinh thần Doanh nghiệp / Trường học (B2B2C)',
+                'description' => 'Giải pháp phúc lợi tinh thần theo tháng hoặc năm cho trường đại học, câu lạc bộ sinh viên và doanh nghiệp vừa và nhỏ.',
+                'introduction' => 'Gói B2B2C giúp tổ chức triển khai chương trình chăm sóc sức khỏe tinh thần cho tập thể mà vẫn bảo đảm tính ẩn danh của từng cá nhân. Nhà trường hoặc doanh nghiệp nhận báo cáo tổng quan đã mã hóa; sinh viên và nhân viên có tài khoản riêng để tầm soát và đặt lịch tham vấn ưu đãi.',
+                'target_audience' => "Trường Đại học, Cao đẳng, Ban Hỗ trợ sinh viên và Câu lạc bộ sinh viên.\n\nDoanh nghiệp vừa và nhỏ muốn triển khai chương trình EAP thiết thực.\n\nTổ chức cộng đồng cần kết hợp tầm soát, tham vấn cá nhân và workshop nâng cao nhận thức.",
+                'symptoms' => ['Tổ chức cần đo lường sức khỏe tinh thần tổng quan', 'Nhân viên hoặc sinh viên thiếu kênh hỗ trợ riêng tư', 'Nhu cầu triển khai phúc lợi tinh thần theo subscription', 'Cần workshop và quy trình chuyển tuyến an toàn'],
+                'session_process' => "Bước 1 — Khảo sát nhu cầu, thống nhất số lượng tài khoản và thời hạn hợp tác.\n\nBước 2 — Kích hoạt và bàn giao tài khoản trực tuyến cho người tham gia.\n\nBước 3 — Tầm soát định kỳ và sử dụng các phiên tham vấn ưu đãi.\n\nBước 4 — Gửi báo cáo tổng quan đã ẩn danh hóa và duy trì quy trình chuyển tuyến y khoa an toàn.",
+                'benefits' => ['Triển khai chương trình theo tháng hoặc năm, phù hợp ngân sách tổ chức.', 'Người dùng cuối được tham vấn bằng tài khoản riêng và biệt danh.', 'Lãnh đạo nhận báo cáo tổng quan đã mã hóa, không đọc nội dung cá nhân.', 'Có thể kết hợp tầm soát, tham vấn cá nhân và workshop chuyên đề.'],
+                'duration' => 60,
+                'price' => null,
+                'image' => '/images/services/service-5.png',
+            ],
+        ];
+
+        $catalog = collect($services)->map(function (array $service, int $index) use ($categoryModels): Service {
+            $category = $categoryModels[$service['category']];
+            unset($service['category']);
+            $service['category_id'] = $category->id;
+            $service['buffer_minutes'] = 10;
+            $service['status'] = 'ACTIVE';
+            $service['display_order'] = $index + 1;
+
+            return Service::query()->updateOrCreate(['name' => $service['name']], $service);
+        });
+
+        foreach ($specialists as $specialist) {
+            $specialist->services()->sync($catalog->pluck('id')->all());
+        }
     }
 
     /** @param array<string, User> $users */

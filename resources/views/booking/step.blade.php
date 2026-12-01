@@ -8,15 +8,15 @@
     @if($step === 1)
         @php
             $serviceImageFallbacks = [
-                1 => 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=82',
-                2 => 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1000&q=82',
-                3 => 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=82',
-                4 => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=82',
-                5 => 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=82',
-                6 => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=82',
+            1 => asset('images/services/service-1.png'),
+            2 => asset('images/services/service-2.png'),
+            3 => asset('images/services/service-3.png'),
+            4 => asset('images/services/service-4.png'),
+            5 => asset('images/services/service-5.png'),
+            6 => asset('images/services/service-5.png'),
             ];
         @endphp
-        <section class="space-y-6"><div><h1 class="text-3xl font-black text-[#2D82C4]">Chọn gói dịch vụ tư vấn</h1><p class="mt-2 text-[#4A5568]">Chọn nhu cầu phù hợp, bạn có thể thay đổi trước khi xác nhận.</p></div><div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">@foreach($services as $service)@php $serviceImage = $service->image_url ?: ($serviceImageFallbacks[(int) $service->id] ?? $serviceImageFallbacks[1]); @endphp<article class="group flex flex-col overflow-hidden rounded-xl border border-[#D7E8F3] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"><div class="relative mb-4 aspect-[16/9] overflow-hidden bg-[#EAF4FB]"><img src="{{ $serviceImage }}" alt="Minh họa {{ $service->name }}" width="1000" height="563" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='{{ $serviceImageFallbacks[1] }}'"><div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102A43]/25 to-transparent"></div></div><div class="flex flex-1 flex-col px-5 pb-5"><h2 class="text-lg font-bold text-[#2D82C4]">{{ $service->name }}</h2><p class="mt-2 flex-1 text-sm leading-6 text-[#4A5568]">{{ $service->description }}</p><div class="mt-4 text-sm"><span>{{ $service->duration_minutes }} phút</span></div><form method="POST" action="{{ route('booking.step.service') }}" class="mt-4">@csrf<input type="hidden" name="service_id" value="{{ $service->id }}"><button class="w-full rounded-lg bg-[#2D82C4] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#23689C] active:translate-y-px">Đặt lịch ngay</button></form></div></article>@endforeach</div></section>
+        <section class="space-y-6"><div><h1 class="text-3xl font-black text-[#2D82C4]">Chọn gói dịch vụ tư vấn</h1><p class="mt-2 text-[#4A5568]">Chọn nhu cầu phù hợp, bạn có thể thay đổi trước khi xác nhận.</p></div><div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">@foreach($services as $service)@php $serviceImage = $service->image_url ?: ($serviceImageFallbacks[(int) $service->id] ?? $serviceImageFallbacks[1]); @endphp<article class="group flex flex-col overflow-hidden rounded-xl border border-[#D7E8F3] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"><div class="relative mb-4 aspect-[16/9] overflow-hidden bg-[#EAF4FB]"><img src="{{ $serviceImage }}" alt="Minh họa {{ $service->name }}" width="1000" height="563" loading="lazy" class="h-full w-full bg-[#EAF4FB] object-contain" onerror="this.onerror=null;this.src='{{ $serviceImageFallbacks[1] }}'"><div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102A43]/15 to-transparent"></div></div><div class="flex flex-1 flex-col px-5 pb-5"><h2 class="text-lg font-bold text-[#2D82C4]">{{ $service->name }}</h2><p class="mt-2 flex-1 text-sm leading-6 text-[#4A5568]">{{ $service->description }}</p><div class="mt-4 text-sm"><span>{{ $service->duration_minutes }} phút</span></div><form method="POST" action="{{ route('booking.step.service') }}" class="mt-4">@csrf<input type="hidden" name="service_id" value="{{ $service->id }}"><button class="w-full rounded-lg bg-[#2D82C4] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#23689C] active:translate-y-px">Đặt lịch ngay</button></form></div></article>@endforeach</div></section>
     @elseif($step === 2)
         <section class="space-y-6">
 
@@ -24,7 +24,7 @@
             <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                 <div class="grid grid-cols-1 gap-6 p-6 sm:grid-cols-[220px_1fr] sm:p-8">
                     <div class="h-44 w-full overflow-hidden rounded-xl bg-[#EAF4FB] sm:h-full sm:min-h-44">
-                        <img src="{{ $service->image_url ?: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80' }}"
+                        <img src="{{ $service->image_url ?: ($serviceImageFallbacks[(int) $service->id] ?? asset('images/services/service-1.png')) }}" onerror="this.onerror=null;this.src='{{ asset('images/services/service-1.png') }}'"
                              alt="{{ $service->name }}"
                              class="h-full w-full object-cover"
                              onerror="this.onerror=null;this.src='{{ asset('images/default-avatar.svg') }}'">

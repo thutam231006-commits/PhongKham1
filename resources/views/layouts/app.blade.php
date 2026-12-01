@@ -64,13 +64,13 @@
                         </div>
                     </form>
 
-                    <a href="tel:0399620738" class="hidden items-center gap-3 rounded-lg lg:flex focus:outline-none focus:ring-2 focus:ring-[#6FA6CF]">
+                    <a href="tel:{{ config('app.contact_phone') }}" class="hidden items-center gap-3 rounded-lg lg:flex focus:outline-none focus:ring-2 focus:ring-[#6FA6CF]">
                         <svg class="h-7 w-7 text-[#6FA6CF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5.5A2.5 2.5 0 0 1 5.5 3H7l2 5-2 1.5A13 13 0 0 0 14.5 17L16 15l5 2v1.5a2.5 2.5 0 0 1-2.5 2.5C10.492 21 3 13.508 3 5.5Z"/>
                         </svg>
                         <div class="leading-tight">
                             <span class="block text-xs text-[#4A5568]">Tư vấn và hỗ trợ</span>
-                            <strong class="text-lg text-[#2D82C4]">0399620738</strong>
+                            <strong class="text-lg text-[#2D82C4]">{{ config('app.contact_phone') }}</strong>
                         </div>
                     </a>
 
@@ -107,7 +107,7 @@
                         <x-nav-link href="{{ url('/') }}">Trang chủ</x-nav-link>
                         @php
                             try {
-                                $serviceMenuItems = \App\Models\Service::query()->where('status', 'ACTIVE')->orderBy('display_order')->limit(9)->get(['id', 'name']);
+                                $serviceMenuItems = \App\Models\Service::query()->where('status', 'ACTIVE')->orderBy('display_order')->limit(5)->get(['id', 'name']);
                             } catch (\Throwable) {
                                 $serviceMenuItems = collect();
                             }
@@ -117,7 +117,7 @@
                                 Dịch vụ <span class="text-xs transition-transform" :class="{ 'rotate-180': open }" aria-hidden="true">⌄</span>
                             </button>
                             <div x-show="open" x-cloak x-transition class="absolute left-0 top-full z-[60] mt-2 w-80 rounded-xl border border-[#D7E8F3] bg-white p-2 shadow-2xl">
-                                <a href="{{ route('services.index') }}" class="mb-1 block rounded-lg px-4 py-3 text-sm font-black text-[#2D82C4] hover:bg-[#EAF4FB]">Xem tất cả 9 gói dịch vụ</a>
+                                <a href="{{ route('services.index') }}" class="mb-1 block rounded-lg px-4 py-3 text-sm font-black text-[#2D82C4] hover:bg-[#EAF4FB]">Xem tất cả {{ $serviceMenuItems->count() }} gói dịch vụ</a>
                                 @foreach($serviceMenuItems as $menuService)
                                     <a href="{{ route('services.show', ['service' => $menuService->id]) }}" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-[#334E68] hover:bg-[#EAF4FB] hover:text-[#2D82C4]">{{ $menuService->name }}</a>
                                 @endforeach
@@ -612,9 +612,9 @@
                                 </span>
                                 <div class="min-w-0">
                                     <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#8FA9BE]">Hotline liên hệ</span>
-                                    <a href="tel:0399620738"
+                                    <a href="tel:{{ config('app.contact_phone') }}"
                                        class="mt-1 inline-flex items-center gap-2 rounded text-sm font-bold text-white transition hover:text-[#8FC7F0] focus:outline-none focus:ring-2 focus:ring-[#6FA6CF]">
-                                        0399620738
+                                        {{ config('app.contact_phone') }}
                                         <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#2D82C4]" aria-hidden="true">
                                             <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>

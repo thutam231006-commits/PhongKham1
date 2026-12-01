@@ -44,21 +44,14 @@
             {{-- Thông tin cơ bản --}}
             <div class="rounded-2xl bg-white p-6 sm:p-8 border border-gray-200/80 shadow-xs">
                 @php
-                    $serviceImage = $service->image_url ?? [
-                        1 => 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1400&q=85',
-                        2 => 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1400&q=85',
-                        3 => 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85',
-                        4 => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85',
-                        5 => 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1400&q=85',
-                        6 => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85',
-                    ][$service->id] ?? 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1400&q=85';
+                    $serviceImage = $service->image_url ?: asset('images/services/service-' . $service->id . '.png');
                 @endphp
-                <img src="{{ $serviceImage }}"
+                <img src="{{ $serviceImage }}" onerror="this.onerror=null;this.src='{{ asset('images/services/service-1.png') }}'"
                      alt="Không gian và hoạt động {{ e($service->name) }}"
                      width="1400"
                      height="560"
                      onerror="this.onerror=null;this.src='{{ asset('images/default-avatar.svg') }}'"
-                     class="mb-6 h-56 w-full rounded-xl object-cover sm:h-72">
+                     class="mb-6 h-56 w-full rounded-xl bg-[#EAF4FB] object-contain sm:h-72">
                 @php
                     $catName = is_object($service->category ?? null) ? ($service->category->name ?? 'Tư vấn tâm lý') : ($service->category ?? 'Tư vấn tâm lý');
                 @endphp

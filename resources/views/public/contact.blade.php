@@ -59,8 +59,8 @@
                         </div>
                         <div>
                             <span class="text-xs text-[#4A5568] block">Đường dây nóng hỗ trợ:</span>
-                            <a href="tel:0399620738" class="text-base font-bold text-[#2D82C4] hover:underline">
-                                0399620738
+                            <a href="tel:{{ config('app.contact_phone') }}" class="text-base font-bold text-[#2D82C4] hover:underline">
+                                {{ config('app.contact_phone') }}
                             </a>
                             <span class="text-xs text-[#6FA6CF] block font-medium">(Tư vấn và hỗ trợ trong giờ làm việc)</span>
                         </div>

@@ -49,12 +49,12 @@
 
 @php
     $specialistImages = [
-        1 => 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=640&q=85',
-        2 => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=640&q=85',
-        3 => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=640&q=85',
-        4 => 'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=640&q=85',
-        5 => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=640&q=85',
-        6 => 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=640&q=85',
+        1 => asset('images/specialists/le-thi-nga.png'),
+        2 => asset('images/specialists/nguyen-manh-cuong.png'),
+        3 => asset('images/specialists/pham-hoang-long.png'),
+        4 => asset('images/specialists/pham-thi-my-hanh.png'),
+        5 => asset('images/specialists/tran-thi-huong.png'),
+        6 => asset('images/specialists/vo-kim-ha.png'),
     ];
 
     // Ảnh mặc định khi chưa có avatar hoặc CDN không tải được.

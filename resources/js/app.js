@@ -7,16 +7,16 @@ Alpine.data('heroSlider', () => ({
     timer: null,
     slides: [
         {
-            src: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=1800&q=88',
+            src: '/images/hero/hero-online-v2.png',
             alt: 'Chuyên viên tâm lý lắng nghe khách hàng trong phòng tư vấn riêng tư',
         },
         {
-            src: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=88',
+            src: '/images/hero/hero-check-v2.png',
             alt: 'Không gian trò chuyện chuyên nghiệp và thân thiện',
         },
         {
-            src: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=88',
-            alt: 'Không gian phòng khám sáng, hiện đại và yên tĩnh',
+            src: '/images/hero/hero-couple-v2.png',
+            alt: 'Chuyên gia tư vấn cặp đôi trong không gian riêng tư',
         },
     ],
 

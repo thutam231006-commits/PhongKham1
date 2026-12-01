@@ -164,7 +164,7 @@
 
                                 <div class="flex items-center gap-2">
                                     @if($app->status === 'PENDING')
-                                        <a href="{{ route('appointments.book', ['service' => 1]) }}"
+                                <a href="{{ route('appointments.book') }}"
                                            class="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700 transition">
                                             Thanh toán ngay
                                         </a>
@@ -195,7 +195,7 @@
                 <a href="{{ route('services.index') }}" class="p-4 rounded-xl border border-gray-200 bg-white hover:border-[#6FA6CF] transition shadow-2xs block">
                     <span class="text-xs font-bold text-[#2D82C4] block">Khám phá</span>
                     <h4 class="font-bold text-sm text-[#0F172A] mt-1">Danh mục dịch vụ</h4>
-                    <p class="text-xs text-[#4A5568] mt-1">Xem đầy đủ 9 gói tư vấn chuyên sâu của phòng khám.</p>
+                    <p class="text-xs text-[#4A5568] mt-1">Xem đầy đủ 5 gói tư vấn chuyên sâu của phòng khám.</p>
                 </a>
 
                 <a href="{{ route('customer.medical-history') }}" class="p-4 rounded-xl border border-gray-200 bg-white hover:border-[#6FA6CF] transition shadow-2xs block">

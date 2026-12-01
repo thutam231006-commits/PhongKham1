@@ -76,8 +76,8 @@
             ];
         })->values();
 
-        $defaultServiceId = $selectedServiceId ? (int) $selectedServiceId : 1;
-        $defaultSpecialistId = $selectedSpecialistId ? (int) $selectedSpecialistId : 1;
+        $defaultServiceId = $selectedServiceId ? (int) $selectedServiceId : (int) ($servicesJson->first()['id'] ?? 0);
+        $defaultSpecialistId = $selectedSpecialistId ? (int) $selectedSpecialistId : (int) ($specialistsJson->first()['id'] ?? 0);
     @endphp
 
     {{-- ── 3. KHỐI WIZARD ALPINE.JS VỚI LAYOUT 2 CỘT ── --}}

@@ -84,6 +84,8 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
+    'contact_phone' => env('CONTACT_PHONE', '0399620738'),
+
     /*
     |--------------------------------------------------------------------------
     | Encryption Key
